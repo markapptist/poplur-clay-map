@@ -865,7 +865,8 @@ export default function MailScreen({ onCallViaPhone, initialThreadId, initialCom
   const [throttleNotice, setThrottleNotice] = useState<string | null>(null)
   const [composerTab, setComposerTab] = useState<ComposerTab>('chat')
   const [messageToolsOpen, setMessageToolsOpen] = useState(false)
-  const [shareCategory, setShareCategory] = useState<ShareCategory>('apps')
+  // iPhone has no Apps folder (App Review 2.1, 25 Nov 2026; see iosAppShell).
+  const [shareCategory, setShareCategory] = useState<ShareCategory>(() => (isIOSNativeShell() ? 'music' : 'apps'))
   const [shareableWork, setShareableWork] = useState<SharedWork[]>([])
   const [shareWorkLoading, setShareWorkLoading] = useState(false)
   const [wardrobeShareBusy, setWardrobeShareBusy] = useState(false)
@@ -1852,15 +1853,16 @@ export default function MailScreen({ onCallViaPhone, initialThreadId, initialCom
                 <small>send a creation</small>
               </div>
               <div className={styles.shareFilters} role="tablist" aria-label="Your work categories">
-                {/* No Games filter on iPhone: the Games page is not there
-                    (App Review 2.5.19, 13 Nov 2026; see cameraNavigation). */}
+                {/* No Games or Apps filter on iPhone: neither page is there
+                    (App Review 2.5.19, 13 Nov 2026, and 2.1, 25 Nov 2026;
+                    see cameraNavigation and iosAppShell). */}
                 {([
                   ['apps', 'Apps'],
                   ['games', 'Games'],
                   ['music', 'Music'],
                   ['podcasts', 'Podcasts'],
                   ['wardrobe', 'Wardrobe'],
-                ] as const).filter(([category]) => category !== 'games' || !isIOSNativeShell()).map(([category, label]) => (
+                ] as const).filter(([category]) => (category !== 'games' && category !== 'apps') || !isIOSNativeShell()).map(([category, label]) => (
                   <button
                     key={category}
                     type="button"

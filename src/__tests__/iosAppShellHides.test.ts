@@ -22,15 +22,17 @@ afterEach(() => {
 describe('iOS shell hides', () => {
   it('retires House, Trophies, TV Guide and Games only inside the iOS shell', async () => {
     const ios = await loadAs(IOS_WINDOW)
-    for (const screen of ['profile-house', 'profile-trophies', 'feed-tvguide', 'feed-games']) {
+    for (const screen of ['profile-house', 'profile-trophies', 'feed-tvguide', 'feed-games', 'feed-apps']) {
       expect(ios.nav.isRetiredNavigationScreen(screen)).toBe(true)
     }
+    expect(ios.nav.isRetiredNavigationScreen('feed-browser')).toBe(false)
     expect(ios.nav.isRetiredNavigationScreen('map-conquer')).toBe(false)
     expect(ios.nav.isRetiredNavigationScreen('profile-wallet')).toBe(false)
 
     const web = await loadAs(null)
     expect(web.nav.isRetiredNavigationScreen('profile-house')).toBe(false)
     expect(web.nav.isRetiredNavigationScreen('feed-tvguide')).toBe(false)
+    expect(web.nav.isRetiredNavigationScreen('feed-apps')).toBe(false)
   })
 
   it('offers no Casinos tour topic on iOS', async () => {

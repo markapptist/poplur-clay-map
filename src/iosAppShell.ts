@@ -25,6 +25,10 @@ export function isIOSAppShell(): boolean {
 
 /** Pages the iOS shell never opens: not in the wheel, the arrows or resume. */
 export const IOS_HIDDEN_SCREENS: ReadonlySet<string> = new Set([
+  // The mini-app folder: its hint promised apps "you create with Poplur AI",
+  // which no build can do, and App Review asked whether users generate AI
+  // apps (25 Nov 2026, guideline 2.1). Poplur AI only makes and edits images.
+  'feed-apps',
   'feed-games',
   'feed-tvguide',
   'profile-house',
