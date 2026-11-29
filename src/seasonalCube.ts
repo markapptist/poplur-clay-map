@@ -10,9 +10,9 @@
 // over it — HomeTwin.tabNavigatorModel is the one place it is applied.
 
 import { DEFAULT_CUBE_MODEL } from './navigatorContract'
-import { HALLOWEEN_CUBE_MODEL, activeHoliday } from './seasonalCalendar'
+import { CHRISTMAS_CUBE_MODELS, HALLOWEEN_CUBE_MODEL, activeHoliday } from './seasonalCalendar'
 
-export { HALLOWEEN_CUBE_MODEL }
+export { CHRISTMAS_CUBE_MODELS, HALLOWEEN_CUBE_MODEL }
 
 // The window itself lives in seasonalCalendar.ts with the other holidays, so
 // the cube, the map palette and the map radio can never disagree about the
@@ -24,9 +24,15 @@ export function halloweenCubeActive(now?: Date): boolean {
 }
 
 /** The resting object every tab root wears while a seasonal default is on;
- *  null the rest of the year so each tab keeps its own object. */
+ *  null the rest of the year so each tab keeps its own object. A holiday with
+ *  a set (Christmas: present, tree, Santa, snowman, ornament, stocking) wears
+ *  one a day by the phone's local date, the same on every tab. */
 export function seasonalDefaultCubeModel(now?: Date): string | null {
-  return activeHoliday(now)?.cubeModel ?? null
+  const holiday = activeHoliday(now)
+  if (!holiday) return null
+  const set = holiday.cubeModels
+  if (set?.length) return set[((now ?? new Date()).getDate() - 1) % set.length]
+  return holiday.cubeModel
 }
 
 /** The plain cube the AVATAR screen shows before you have made one. */

@@ -22,9 +22,24 @@ export interface SeasonalHoliday {
   radioTags: readonly string[]
   /** Resting cube for every tab root; null where no seasonal model exists. */
   cubeModel: string | null
+  /** A set that takes turns instead: one model a day, in this order from the
+   *  1st of the month (seasonalCube.ts). Wins over cubeModel when present. */
+  cubeModels?: readonly string[]
 }
 
 export const HALLOWEEN_CUBE_MODEL = 'poplur_cube_jackolantern.glb'
+
+// Christmas 2026 (Mark, 28 Nov): six Poplur Christmas navigators made in
+// Meshy from .codex/christmas-2026 (concepts-v4 → meshy-v4), in classic
+// Christmas colours, not the pink palette. They take turns, one a day.
+export const CHRISTMAS_CUBE_MODELS = [
+  'poplur_cube_xmas_present.glb',
+  'poplur_cube_xmas_tree.glb',
+  'poplur_cube_xmas_santa.glb',
+  'poplur_cube_xmas_snowman.glb',
+  'poplur_cube_xmas_ornament.glb',
+  'poplur_cube_xmas_stocking.glb',
+] as const
 
 interface MonthDay { month: number; day: number }   // month 0-based, like Date
 
@@ -65,7 +80,8 @@ const HOLIDAY_WINDOWS: readonly HolidayWindow[] = [
       label: 'Christmas',
       mapThemeId: 'christmas',
       radioTags: ['christmas', 'christmas music'],
-      cubeModel: null,
+      cubeModel: CHRISTMAS_CUBE_MODELS[0],
+      cubeModels: CHRISTMAS_CUBE_MODELS,
     },
     annual: { first: { month: 11, day: 1 }, last: { month: 11, day: 26 } },
   },
