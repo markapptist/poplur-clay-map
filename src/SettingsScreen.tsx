@@ -126,6 +126,17 @@ const GENDER_LABEL: Record<ProfileGender, string> = {
   female: 'Female',
 }
 
+// The same URL is declared in Google Play Console and App Store Connect, so
+// change all three together.
+const PRIVACY_POLICY_URL = 'https://www.poplur.ca/privacy'
+
+function openPrivacyPolicy() {
+  playPop()
+  if (postNativeEvent({ type: 'openInAppBrowser', url: PRIVACY_POLICY_URL })) return
+  const opened = window.open(PRIVACY_POLICY_URL, '_blank', 'noopener,noreferrer')
+  if (!opened) window.location.assign(PRIVACY_POLICY_URL)
+}
+
 // No onClose prop: with DONE gone, the cube is the only way out of this screen,
 // and the cube is the shell's own handler — nothing here needs to call it.
 export default function SettingsScreen({ bindBack }: {
@@ -594,6 +605,17 @@ export default function SettingsScreen({ bindBack }: {
                 <span className={styles.chev} aria-hidden="true">›</span>
               </button>
 
+              {/* Google Play and the App Store both require the privacy policy
+                  to be reachable from inside the app, not only from the store
+                  listing. It opens in the native in-app browser where there is
+                  one, and in a new tab on the web. */}
+              <button type="button" className={styles.row} onClick={openPrivacyPolicy}>
+                <span className={styles.rowText}>
+                  <b>Privacy Policy</b>
+                  <i>What Poplur collects, who it is shared with, and how to delete it.</i>
+                </span>
+                <span className={styles.chev} aria-hidden="true">›</span>
+              </button>
 
 
               <button type="button" className={styles.row} onClick={() => openPage('blocked')}>
