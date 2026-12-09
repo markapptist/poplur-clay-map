@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react'
 import styles from './AvatarScreen.module.css'
 import { playPop } from './pop'
 import { markCubeNavigationPop, playCubeNavigationPop } from './cubeNavigationSound'
-import { isNativeShell, postNativeEvent } from './nativeBridge'
+import { isNativeShell } from './nativeBridge'
 import {
   AVATAR_CUBE_COST,
   canAfford,
@@ -348,9 +348,11 @@ export default function AvatarScreen({ onClose: _onClose, bindBack }: {
   const getCredits = () => {
     playPop()
     if (isNativeShell()) {
-      // Billing belongs to the store on the account, not to this screen.
-      postNativeEvent({ type: 'purchaseCredits', product: 'poplur-credits' })
-      say('Opening credits in the Store.')
+      // Billing belongs to the Store, not to this screen. Open the Store page
+      // itself (the profile shortcut's route): its checkout is the only path
+      // StoreKit answers. The old 'purchaseCredits' bridge message had no
+      // native handler, so this button did nothing (App Review 2.1(a), 9 Dec).
+      window.dispatchEvent(new CustomEvent('poplur-open-store'))
       return
     }
     say('Credits are bought in the app, on your account.')

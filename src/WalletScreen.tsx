@@ -210,9 +210,13 @@ export default function WalletScreen({ bindBack }: {
 
   const buyCredits = () => {
     playPop()
-    // Same door the Avatar screen uses: the Store owns purchasing.
-    if (isNativeShell()) postNativeEvent({ type: 'purchaseCredits', product: 'poplur-credits' })
-    say('Opening credits in the Store.')
+    // Same door the Avatar screen uses: the Store owns purchasing, so open the
+    // Store page (no native handler ever existed for 'purchaseCredits').
+    if (isNativeShell()) {
+      window.dispatchEvent(new CustomEvent('poplur-open-store'))
+      return
+    }
+    say('Credits are bought in the app, on your account.')
   }
 
   if (!HIDE_BETA_PLACEHOLDERS && page === 'send') {
